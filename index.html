@@ -65,6 +65,23 @@ footer{text-align:center;padding:44px 20px 96px;color:var(--muted);line-height:1
 .reveal .card{transition-delay:calc(var(--i,0)*70ms)}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;background:#22c55e;color:#04150a;font-weight:900;text-decoration:none;padding:15px 20px;border-radius:999px;box-shadow:0 16px 38px rgba(0,0,0,.45);transition:transform .2s}
 .wa-float:hover{transform:translateY(-3px) scale(1.03)}
+
+.product-card{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.product-card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.more{display:inline-block;margin-top:14px;color:var(--yellow);font-weight:900}
+.no-photo{display:grid;place-items:center;aspect-ratio:4/5;border-radius:16px;margin:14px 0 4px;background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.28),transparent 55%),linear-gradient(150deg,#14532d,#052e16);font-size:5rem}
+dialog#produto{border:1px solid rgba(255,255,255,.25);border-radius:26px;padding:0;max-width:min(920px,94vw);width:920px;max-height:92svh;overflow:auto;background:#0a2414;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog#produto::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.modal-in{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.modal-img{width:100%;height:100%;min-height:420px;object-fit:cover;background:#052e16}
+.modal-no-photo{display:grid;place-items:center;min-height:420px;font-size:8rem;background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.28),transparent 55%),linear-gradient(150deg,#14532d,#052e16)}
+.modal-body{padding:clamp(24px,4vw,42px)}
+.modal-body h3{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;margin:12px 0}
+.modal-body p{color:var(--muted);line-height:1.65}
+.modal-close{position:sticky;float:right;top:14px;margin:14px 14px -58px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(5,20,11,.85);color:#fff;font-size:1.4rem;cursor:pointer}
+.modal-close:focus-visible,.modal-wa:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.modal-note{margin:18px 0;font-size:.95rem}
+@media(max-width:700px){.modal-in{grid-template-columns:1fr}.modal-img,.modal-no-photo{min-height:0;aspect-ratio:4/5}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <div class="top"><div class="logo">Mercadinho <span>JM</span></div>
@@ -97,11 +114,11 @@ footer{text-align:center;padding:44px 20px 96px;color:var(--muted);line-height:1
 </div></section>
 
 <section class="reveal" id="variedades"><p class="kicker">Destaques</p><h2>Variedades em destaque</h2>
-<p class="lead">Preços de referência — confirme a disponibilidade na loja.</p><div class="grid">
-<div class="card" style="--i:0"><span class="tag">Variedades</span><img class="product-img" src="imagens/carregador-golden-pro-gp100.svg" alt="Carregador rápido Golden Pro GP-100 na embalagem" loading="lazy"><h3 style="margin-top:12px">🔌 Carregador turbo Golden Pro GP-100</h3><p class="price">R$ 28</p><p>Carregamento rápido 5.1A, cabo Micro USB e saídas QC + PD (Tipo-C).</p></div>
-<div class="card" style="--i:1"><span class="tag">Variedades</span><img class="product-img" src="imagens/cabo-flat-turbo-xcell-4em1.svg" alt="Cabo Flat Turbo X-Cell 4 em 1 na embalagem" loading="lazy"><h3 style="margin-top:12px">🔋 Cabo Flat Turbo X-Cell 4 em 1</h3><p class="price">R$ 20</p><p>Conectores USB-A, Tipo-C e iOS. Carga rápida 65W/27W PD.</p></div>
-<div class="card" style="--i:2"><span class="tag">Variedades</span><h3 style="margin-top:12px">🎧 Fone de ouvido</h3><p class="price">R$ 51</p><p>Som para o dia a dia.</p></div>
-<div class="card" style="--i:3"><span class="tag">Variedades</span><h3 style="margin-top:12px">✨ Kit brincos folheados</h3><p class="price">R$ 10</p><p>Kit com 3 pares.</p></div>
+<p class="lead">Preços de referência — confirme a disponibilidade na loja. Toque em um produto para ver os detalhes.</p><div class="grid">
+<button type="button" class="card product-card" style="--i:0" aria-haspopup="dialog" data-name="Carregador turbo Golden Pro GP-100" data-price="R$ 28" data-desc="Carregamento rápido 5.1A, cabo Micro USB e saídas QC + PD (Tipo-C). Confira a disponibilidade na loja." data-img="imagens/carregador-golden-pro-gp100.svg" data-alt="Carregador rápido Golden Pro GP-100 na embalagem"><span class="tag">Variedades</span><img class="product-img" src="imagens/carregador-golden-pro-gp100.svg" alt="Carregador rápido Golden Pro GP-100 na embalagem" loading="lazy"><h3 style="margin-top:12px">🔌 Carregador turbo Golden Pro GP-100</h3><p class="price">R$ 28</p><p>Carregamento rápido 5.1A, cabo Micro USB e saídas QC + PD (Tipo-C).</p><span class="more">Ver detalhes →</span></button>
+<button type="button" class="card product-card" style="--i:1" aria-haspopup="dialog" data-name="Cabo Flat Turbo X-Cell 4 em 1" data-price="R$ 20" data-desc="Conectores USB-A, Tipo-C e iOS. Carga rápida 65W/27W PD. Confira a disponibilidade na loja." data-img="imagens/cabo-flat-turbo-xcell-4em1.svg" data-alt="Cabo Flat Turbo X-Cell 4 em 1 na embalagem"><span class="tag">Variedades</span><img class="product-img" src="imagens/cabo-flat-turbo-xcell-4em1.svg" alt="Cabo Flat Turbo X-Cell 4 em 1 na embalagem" loading="lazy"><h3 style="margin-top:12px">🔋 Cabo Flat Turbo X-Cell 4 em 1</h3><p class="price">R$ 20</p><p>Conectores USB-A, Tipo-C e iOS. Carga rápida 65W/27W PD.</p><span class="more">Ver detalhes →</span></button>
+<button type="button" class="card product-card" style="--i:2" aria-haspopup="dialog" data-name="Fone de ouvido" data-price="R$ 51" data-desc="Som para o dia a dia. Confira a disponibilidade na loja." data-emoji="🎧"><span class="tag">Variedades</span><span class="no-photo" aria-hidden="true">🎧</span><h3 style="margin-top:12px">🎧 Fone de ouvido</h3><p class="price">R$ 51</p><p>Som para o dia a dia.</p><span class="more">Ver detalhes →</span></button>
+<button type="button" class="card product-card" style="--i:3" aria-haspopup="dialog" data-name="Kit brincos folheados" data-price="R$ 10" data-desc="Kit com 3 pares. Confira a disponibilidade na loja." data-emoji="✨"><span class="tag">Variedades</span><span class="no-photo" aria-hidden="true">✨</span><h3 style="margin-top:12px">✨ Kit brincos folheados</h3><p class="price">R$ 10</p><p>Kit com 3 pares.</p><span class="more">Ver detalhes →</span></button>
 </div></section>
 
 <section class="reveal faq" id="faq"><p class="kicker">Perguntas frequentes</p><h2>Dúvidas rápidas</h2><div style="height:18px"></div>
@@ -118,6 +135,7 @@ footer{text-align:center;padding:44px 20px 96px;color:var(--muted);line-height:1
 Rua José Casales, nº 324, Felipe Achy • WhatsApp 77 99155-3091 • @mercadinhojmevariedades</p>
 <p><a href="privacidade.html">Política de Privacidade</a> • <a href="termos.html">Termos de Uso</a></p></footer>
 
+<dialog id="produto" aria-labelledby="modal-nome"><button class="modal-close" id="modal-fechar" aria-label="Fechar detalhes">×</button><div class="modal-in"><div id="modal-media"></div><div class="modal-body"><span class="tag">Variedades</span><h3 id="modal-nome"></h3><p class="price" id="modal-preco"></p><p id="modal-desc"></p><p class="modal-note">Preço de referência. Venda no balcão da loja, em Itambé/BA.</p><a class="btn modal-wa" id="modal-wa" href="https://wa.me/5577991553091" target="_blank" rel="noopener">💬 Tirar dúvida no WhatsApp</a></div></div></dialog>
 <a class="wa-float" href="https://wa.me/5577991553091">💬 WhatsApp</a>
 <script>
 function status(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
@@ -131,4 +149,20 @@ const hero=document.getElementById('hero');
 addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hero.style.setProperty('--par',(y*.28)+'px')},{passive:true});
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
 c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+
+const dlg=document.getElementById('produto');let lastFocus=null;
+document.querySelectorAll('.product-card').forEach(card=>card.addEventListener('click',()=>{
+ lastFocus=card;const d=card.dataset;
+ document.getElementById('modal-nome').textContent=d.name;
+ document.getElementById('modal-preco').textContent=d.price;
+ document.getElementById('modal-desc').textContent=d.desc;
+ const media=document.getElementById('modal-media');media.innerHTML='';
+ if(d.img){const img=document.createElement('img');img.className='modal-img';img.src=d.img;img.alt=d.alt||d.name;media.appendChild(img);}
+ else{const ph=document.createElement('div');ph.className='modal-no-photo';ph.setAttribute('aria-hidden','true');ph.textContent=d.emoji||'🛒';media.appendChild(ph);}
+ document.getElementById('modal-wa').href='https://wa.me/5577991553091?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre '+d.name+' ('+d.price+') que vi no site do Mercadinho JM.');
+ dlg.showModal();document.getElementById('modal-fechar').focus();
+}));
+document.getElementById('modal-fechar').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();});
+dlg.addEventListener('close',()=>{if(lastFocus)lastFocus.focus();});
 </script></body></html>
