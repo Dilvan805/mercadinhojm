@@ -87,6 +87,18 @@ dialog#produto::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 @media(max-height:640px){.modal-img,.modal-no-photo{min-height:300px}}
 @media(max-width:700px){dialog#produto{border-radius:32px;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px)}.modal-in{grid-template-columns:1fr}.modal-img,.modal-no-photo{min-height:0;aspect-ratio:4/5}}
 @media(max-width:640px){.hero{padding:14px 14px 12px}h1{font-size:1.85rem}.sub{font-size:.95rem;margin-bottom:12px}.btns{flex-wrap:nowrap}.btn{flex:1;padding:11px 8px;font-size:.92rem;text-align:center}.hero-meta{gap:6px}.catmenu{top:43px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.catmenu::-webkit-scrollbar{display:none}.catmenu a{white-space:nowrap;padding:8px 14px}section{padding:22px 14px 8px;scroll-margin-top:104px}}
+
+.searchbox{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 4px 3px 12px}
+.searchbox:focus-within{border-color:var(--yellow);background:rgba(255,255,255,.16)}
+.searchbox input{background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:.92rem;width:150px;padding:5px 0}
+.searchbox input::placeholder{color:rgba(255,255,255,.65)}
+.search-clear{display:none;border:0;cursor:pointer;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#04150a;font-weight:900;line-height:1}
+.search-clear.show{display:block}
+.no-results{display:none;max-width:1120px;margin:18px auto 0;padding:0 20px;text-align:center}
+.no-results.show{display:block}
+.no-results .card{padding:22px}
+.no-results button{margin-top:12px;border:0;cursor:pointer;font:inherit;font-weight:900;padding:10px 18px;border-radius:999px;background:var(--yellow);color:#04150a}
+@media(max-width:640px){.searchbox{flex:0 0 auto}.searchbox input{width:132px;font-size:.9rem}.no-results{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style><noscript><style>.reveal{opacity:1;transform:none}</style></noscript></head><body>
 <div class="top"><div class="logo">Mercadinho <span>JM</span></div>
@@ -102,7 +114,8 @@ dialog#produto::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 </div></header>
 
 <div class="marquee" aria-hidden="true"><div>MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO • MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO • MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO • MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO •&nbsp;</div></div>
-<nav class="catmenu" aria-label="Categorias de produtos"><a href="#mercadinho">🛒 Mercadinho</a><a href="#variedades">🎁 Variedades</a><a href="#horario">🕐 Horário e endereço</a><a href="#faq">💬 Dúvidas</a></nav>
+<nav class="catmenu" aria-label="Categorias de produtos"><a href="#mercadinho">🛒 Mercadinho</a><a href="#variedades">🎁 Variedades</a><a href="#horario">🕐 Horário e endereço</a><a href="#faq">💬 Dúvidas</a><form class="searchbox" id="busca-form" role="search"><span aria-hidden="true">🔎</span><input id="busca" type="search" placeholder="Buscar produto…" aria-label="Buscar produto" autocomplete="off"><button type="button" class="search-clear" id="busca-limpar" aria-label="Limpar busca">×</button></form></nav>
+<div class="no-results" id="sem-resultado" aria-live="polite"><div class="card"><h3>Não achei esse produto 😕</h3><p>Tenta outro nome ou chama no WhatsApp 77 99155-3091.</p><button type="button" id="sem-resultado-limpar">Limpar busca</button></div></div>
 
 
 <section class="reveal" id="mercadinho"><p class="kicker">Destaques</p><h2>Produtos do Mercadinho</h2>
@@ -205,4 +218,33 @@ document.querySelectorAll('.product-card').forEach(card=>card.addEventListener('
 document.getElementById('modal-fechar').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();});
 dlg.addEventListener('close',()=>{if(lastFocus)lastFocus.focus();});
+
+const busca=document.getElementById('busca'),buscaLimpar=document.getElementById('busca-limpar'),semResultado=document.getElementById('sem-resultado');
+const norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function filtrar(){
+ const q=norm(busca.value),termos=q.split(/\s+/).filter(Boolean);
+ buscaLimpar.classList.toggle('show',!!q);
+ let total=0;
+ ['mercadinho','variedades'].forEach(id=>{
+  const sec=document.getElementById(id);let vis=0;
+  sec.querySelectorAll('.product-card').forEach(card=>{
+   const texto=norm((card.dataset.name||'')+' '+(card.dataset.desc||'')+' '+(card.dataset.tag||'')+' '+card.textContent);
+   const ok=!termos.length||termos.every(t=>texto.includes(t));
+   card.style.display=ok?'':'none';if(ok){vis++;total++;}
+  });
+  sec.style.display=vis?'':'none';
+  if(q&&vis)sec.classList.add('on');
+ });
+ semResultado.classList.toggle('show',!!q&&total===0);
+ return total;
+}
+function limparBusca(){busca.value='';filtrar();busca.focus();}
+busca.addEventListener('input',filtrar);
+buscaLimpar.addEventListener('click',limparBusca);
+document.getElementById('sem-resultado-limpar').addEventListener('click',limparBusca);
+document.getElementById('busca-form').addEventListener('submit',e=>{
+ e.preventDefault();const total=filtrar();
+ const alvo=total?document.querySelector('.product-card:not([style*="none"])'):semResultado;
+ if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'});
+});
 </script></body></html>
