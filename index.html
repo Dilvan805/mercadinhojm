@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercadinho JM e Variedades — Itambé/BA</title><meta name="description" content="Mercadinho JM e Variedades em Itambé/BA. Rua José Casales, 324, Felipe Achy. Seg a sáb 06:10–11:30 e 14:10–18:00.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#07130c;color:#f5f5f0}
+header{padding:56px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#14532d,#07130c 70%)}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:0}h1 span{color:#facc15}.sub{opacity:.9}
+.badge{display:inline-block;padding:8px 16px;border-radius:999px;background:#14532d;border:1px solid #22c55e;font-weight:700}
+.btn{display:inline-block;margin:10px;padding:14px 22px;border-radius:999px;background:#22c55e;color:#04150a;font-weight:800;text-decoration:none}
+.btn.alt{background:#facc15}.marquee{overflow:hidden;white-space:nowrap;background:#facc15;color:#111;font-weight:800;padding:10px}
+.marquee div{display:inline-block;animation:m 22s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+section{max-width:1050px;margin:auto;padding:36px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:20px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#facc15}.price{font-size:1.8rem;color:#facc15;font-weight:900}
+footer{text-align:center;padding:30px 20px;opacity:.9}a{color:#fde68a}.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.on{opacity:1;transform:none}
+</style></head><body>
+<header><p class="badge" id="status">Conferindo horário…</p><h1>Mercadinho <span>JM</span><br>e Variedades</h1>
+<p class="sub">Seu mercadinho de bairro em Itambé/BA — venda no balcão, atendimento de perto.</p>
+<a class="btn" href="https://wa.me/5577991553091">Dúvidas no WhatsApp</a>
+<a class="btn alt" href="https://instagram.com/mercadinhojmevariedades">Instagram @mercadinhojmevariedades</a></header>
+<div class="marquee"><div>MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO • MERCADINHO JM • ITAMBÉ/BA • VARIEDADES • VENDA NO BALCÃO •&nbsp;</div></div>
+<section class="reveal"><h2>Horário e endereço</h2><div class="grid">
+<div class="card"><h3>🕐 Horário</h3><p>Segunda a sábado<br>06:10–11:30 e 14:10–18:00<br>Domingo: fechado</p></div>
+<div class="card"><h3>📍 Endereço</h3><p>Rua José Casales, nº 324<br>Felipe Achy, Itambé/BA</p><p><a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Casales+324+Itamb%C3%A9+BA">Como chegar</a></p></div>
+<div class="card"><h3>💬 Contato</h3><p>Dúvidas: 77 99155-3091<br>Instagram: @mercadinhojmevariedades</p><p>Venda somente no balcão da loja.</p></div>
+</div></section>
+<section class="reveal"><h2>Você encontra aqui</h2><div class="grid">
+<div class="card"><h3>🛒 Mercearia</h3><p>Itens do dia a dia para sua casa.</p></div>
+<div class="card"><h3>🧴 Limpeza e higiene</h3><p>Produtos para cuidar da casa e da família.</p></div>
+<div class="card"><h3>🥤 Bebidas e lanches</h3><p>Para matar a sede e a fome rapidinho.</p></div>
+<div class="card"><h3>🎁 Variedades</h3><p>Eletrônicos, acessórios e utilidades.</p></div>
+</div></section>
+<section class="reveal"><h2>Variedades em destaque</h2><p>Preços de referência — confirme a disponibilidade na loja.</p><div class="grid">
+<div class="card"><h3>Carregador turbo</h3><p class="price">R$ 28</p></div>
+<div class="card"><h3>Cabo 4 em 1</h3><p class="price">R$ 20</p></div>
+<div class="card"><h3>Fone de ouvido</h3><p class="price">R$ 51</p></div>
+<div class="card"><h3>Kit brincos folheados</h3><p class="price">R$ 10</p></div>
+</div></section>
+<section class="reveal"><h2>Perguntas frequentes</h2>
+<div class="card"><h3>Vocês fazem entregas?</h3><p>Não fazemos entregas. A venda é no balcão da loja, na Rua José Casales, nº 324, Felipe Achy, Itambé/BA.</p></div>
+<div class="card"><h3>Qual o horário?</h3><p>Segunda a sábado, 06:10–11:30 e 14:10–18:00. Domingo fechado.</p></div>
+<div class="card"><h3>Como tiro uma dúvida?</h3><p>Chama no WhatsApp 77 99155-3091 ou no Instagram @mercadinhojmevariedades.</p></div>
+</section>
+<footer><p><strong>Mercadinho JM e Variedades</strong> — Itambé/BA<br>Rua José Casales, nº 324, Felipe Achy • WhatsApp 77 99155-3091 • @mercadinhojmevariedades</p>
+<p><a href="privacidade.html">Política de Privacidade</a> • <a href="termos.html">Termos de Uso</a></p></footer>
+<script>
+function status(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+const open=d>=1&&d<=6&&((m>=370&&m<690)||(m>=850&&m<1080));
+document.getElementById('status').textContent=open?'🟢 Aberto agora':'🔴 Fechado agora';}
+status();setInterval(status,60000);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
