@@ -88,7 +88,7 @@ dialog#produto::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 @media(max-width:700px){dialog#produto{border-radius:32px;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px)}.modal-in{grid-template-columns:1fr}.modal-img,.modal-no-photo{min-height:0;aspect-ratio:4/5}}
 @media(max-width:640px){.hero{padding:14px 14px 12px}h1{font-size:1.85rem}.sub{font-size:.95rem;margin-bottom:12px}.btns{flex-wrap:nowrap}.btn{flex:1;padding:11px 8px;font-size:.92rem;text-align:center}.hero-meta{gap:6px}.catmenu{top:43px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.catmenu::-webkit-scrollbar{display:none}.catmenu a{white-space:nowrap;padding:8px 14px}section{padding:22px 14px 8px;scroll-margin-top:104px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body>
+</style><noscript><style>.reveal{opacity:1;transform:none}</style></noscript></head><body>
 <div class="top"><div class="logo">Mercadinho <span>JM</span></div>
 <nav><a href="#horario">Horário</a><a href="#categorias">Categorias</a><a href="#mercadinho">Mercadinho</a><a href="#variedades">Variedades</a><a href="#faq">Dúvidas</a></nav></div>
 
@@ -176,8 +176,14 @@ const open=d>=1&&d<=6&&((m>=370&&m<690)||(m>=850&&m<1080));
 document.getElementById('status').textContent=open?'Aberto agora — passa aqui!':'Fechado agora';
 document.getElementById('dot').classList.toggle('open',open);}
 status();setInterval(status,60000);
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const reveals=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -5% 0px'});
+reveals.forEach(el=>io.observe(el));
+}else{reveals.forEach(el=>el.classList.add('on'));}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+const t=document.querySelector(a.getAttribute('href'));if(t)t.classList.add('on');}));
+if(location.hash){const t=document.querySelector(location.hash);if(t)t.classList.add('on');}
 const hero=document.getElementById('hero');
 addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hero.style.setProperty('--par',(y*.28)+'px')},{passive:true});
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
