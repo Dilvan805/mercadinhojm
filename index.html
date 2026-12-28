@@ -100,6 +100,12 @@ dialog#produto::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .no-results button{margin-top:12px;border:0;cursor:pointer;font:inherit;font-weight:900;padding:10px 18px;border-radius:999px;background:var(--yellow);color:#04150a}
 @media(max-width:640px){.searchbox{flex:0 0 auto}.searchbox input{width:132px;font-size:.9rem}.no-results{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* PREVIA VIDRO APPLE: so no que flutua (menu topo, menu categorias, botao WhatsApp) */
+.top{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.35);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.catmenu{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+.catmenu a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(0,0,0,.25)}
+.wa-float{background:linear-gradient(180deg,rgba(74,222,128,.75),rgba(34,197,94,.55));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 36px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.65)}
 </style><noscript><style>.reveal{opacity:1;transform:none}</style></noscript></head><body>
 <div class="top"><div class="logo">Mercadinho <span>JM</span></div>
 <nav><a href="#horario">Horário</a><a href="#categorias">Categorias</a><a href="#mercadinho">Mercadinho</a><a href="#variedades">Variedades</a><a href="#faq">Dúvidas</a></nav></div>
